@@ -11,6 +11,9 @@ from sentence_transformers import SentenceTransformer, util
 from sklearn.metrics.pairwise import cosine_similarity
 from scipy import sparse
 import pandas as pd
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 app = FastAPI()
 
@@ -24,11 +27,11 @@ app.add_middleware(
 # database connection
 def get_db():
     return psycopg2.connect(
-        host="localhost",
-        port=5432,
-        database="bookrecs",
-        user="postgres",
-        password="password"
+        host=os.getenv('DB_HOST'),
+        port=os.getenv('DB_PORT'),
+        database=os.getenv('DB_NAME'),
+        user=os.getenv('DB_USER'),
+        password=os.getenv('DB_PASSWORD')
     )
 
 # load vectors and model once on startup 
